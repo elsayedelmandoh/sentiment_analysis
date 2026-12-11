@@ -44,9 +44,10 @@ It loads `V2/models/pipeline_tfidf_nb_30_may_2023.pkl` by a relative path, so ru
 | Path | What it is |
 | --- | --- |
 | `proposal.pdf` | The project proposal |
-| `Nile_University/` | Course deliverables: two-page summary, A0 poster, presentation, group photo deck, video notes |
+| `Nile_University/` | Course deliverables: two-page summary, A0 poster, presentation, group photo deck, video notes; `alternate-versions/` holds the second copy of the two-page summary and of the A0 poster |
 | `V1/` | First version: `main.ipynb`, `app/`, `data/`, `models/pipeline_tfidf_nb_24_may_2023.pkl` |
 | `V2/` | Final version: `main.ipynb`, `main.html` export, `app/`, `data/`, `models/pipeline_tfidf_nb_30_may_2023.pkl` |
+| `models/` | The trained LSTM (`model_lstm.h5`) and an earlier Naive Bayes pipeline (`pipeline_tfidf_nb.pkl`) |
 | `datasets/` | The CSV data and its balanced version |
 | `results/` | Confusion matrices and classification reports for both models on validation and test, plus class-balance plots |
 | `info/` | Written documentation (`Documentation.docx`, `Documentation.pdf`) and the assignment brief (`sentiment-analysis.pdf`) |
