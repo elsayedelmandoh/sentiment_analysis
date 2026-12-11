@@ -1,26 +1,58 @@
 # sentiment_analysis
 
-Text sentiment classification, with the course material it came from and a Streamlit app in the second version.
+Sentiment classification of short social-media text into negative, neutral or positive. Built as a Nile University NLP course project, then extended to compare a classical pipeline against a deep learning model on the same data.
 
-## What is here
+## What it does
+
+A sentence goes in, one of three classes comes out. Two approaches are trained and evaluated on the same splits:
+
+- TF-IDF vectorisation followed by Multinomial Naive Bayes, with hyperparameters chosen by RandomizedSearchCV.
+- An LSTM in TensorFlow/Keras: Embedding, Bidirectional, Dropout, three Dense layers, trained for 20 epochs with Adam and categorical cross-entropy.
+
+Results as reported in `info/Documentation.pdf`, on the validation and test splits:
+
+| Model | Validation | Test |
+| --- | --- | --- |
+| TF-IDF + Multinomial Naive Bayes | 94% | 91% |
+| LSTM | 92% | 93% |
+
+The confusion matrices and classification reports behind those numbers are in `results/`, for each model on each split.
+
+## Data
+
+`datasets/sentimentdataset.csv` is the Kaggle Social Media Sentiments Analysis dataset: text labelled with 9 emotions, which the notebooks map onto three classes (negative, neutral, positive). `datasets/sentimentdataset_balanced.csv` is the same data after the class balancing step. Preprocessing is NLTK: stopwords, tokenising, stemming and lemmatising.
+
+## Run the app
+
+The app serves the Naive Bayes pipeline in Streamlit.
+
+```bash
+cd V2/app
+python -m streamlit run app.py
+```
+
+It loads `V2/models/pipeline_tfidf_nb_30_may_2023.pkl` by a relative path, so run it from inside `V2/app`. It needs streamlit, joblib, nltk, pandas, scikit-learn, seaborn and matplotlib; the repo has no requirements file. Screenshots of each screen are in `V2/app/`.
+
+## Notebooks
+
+- `notebook.ipynb` — the full study: preprocessing, the Naive Bayes pipeline, the LSTM, and the evaluation of both.
+- `V1/main.ipynb` — the first version, Naive Bayes only.
+- `V2/main.ipynb` — the final version, Naive Bayes only, and the notebook that produced the shipped model.
+
+## What each folder holds
 
 | Path | What it is |
 | --- | --- |
 | `proposal.pdf` | The project proposal |
-| `Nile_University/` | Course deliverables: `2-Page-Summary-Special.docx`, `Poster A0.pptx`, `presentation.pptx`, `photo_group.pptx`, `video.docx` |
-| `V1/` | The first version |
-| `V2/` | The second version: `main.html`, `app/`, `data/`, `models/`, and its own `README.md` |
+| `Nile_University/` | Course deliverables: two-page summary, A0 poster, presentation, group photo deck, video notes |
+| `V1/` | First version: `main.ipynb`, `app/`, `data/`, `models/pipeline_tfidf_nb_24_may_2023.pkl` |
+| `V2/` | Final version: `main.ipynb`, `main.html` export, `app/`, `data/`, `models/pipeline_tfidf_nb_30_may_2023.pkl` |
+| `datasets/` | The CSV data and its balanced version |
+| `results/` | Confusion matrices and classification reports for both models on validation and test, plus class-balance plots |
+| `info/` | Written documentation (`Documentation.docx`, `Documentation.pdf`) and the assignment brief (`sentiment-analysis.pdf`) |
+| `notebook.ipynb` | The full machine learning and deep learning notebook |
 
-## The model, in V2's own words
-
-Its `V2/README.md` describes the dataset as text labelled with 9 emotions collapsed into 3 classes (negative, neutral, positive), the pipeline as TF-IDF followed by Naive Bayes with hyperparameters chosen by Randomized Search CV, and reports 93% accuracy. The app is run with:
-
-```bash
-cd app
-python -m streamlit run app.py
-```
-
-Those figures are the repository's own reported result; the notebooks in `V1/` and `V2/` are where the training lives.
+The READMEs inside `V1/` and `V2/` quote the accuracy each version reported at the time (95% and 93%, Naive Bayes only); the table above is the documented result for both models.
 
 ## Author
 
